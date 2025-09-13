@@ -15,6 +15,9 @@ const buttonVariants = cva(
         secondary: "bg-secondary text-secondary-foreground hover:bg-secondary/80",
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
+        wellness: "bg-gradient-wellness text-primary-foreground hover:shadow-wellness transition-all duration-300 transform hover:-translate-y-1",
+        calm: "bg-wellness-calm text-wellness-primary hover:bg-wellness-calm/80 border border-wellness-primary/20",
+        warm: "bg-gradient-warm text-accent-foreground hover:shadow-soft transition-all duration-300",
       },
       size: {
         default: "h-10 px-4 py-2",

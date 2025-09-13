@@ -1,0 +1,298 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Textarea } from "@/components/ui/textarea";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+
+const ActivityZone = () => {
+  const [journalEntry, setJournalEntry] = useState("");
+  const [gratitudeItems, setGratitudeItems] = useState<string[]>([]);
+  const [newGratitude, setNewGratitude] = useState("");
+
+  const journalPrompts = [
+    "How am I feeling right now, and what might be behind these feelings?",
+    "What's one thing that went well today, no matter how small?",
+    "What would I say to a friend who was going through what I'm experiencing?",
+    "What are three things I can control in my current situation?",
+    "If today had a color, what would it be and why?",
+  ];
+
+  const mindfulnessExercises = [
+    {
+      title: "5-4-3-2-1 Grounding",
+      description: "Notice 5 things you see, 4 you can touch, 3 you hear, 2 you smell, 1 you taste",
+      duration: "3 min"
+    },
+    {
+      title: "Box Breathing",
+      description: "Breathe in for 4, hold for 4, exhale for 4, hold for 4",
+      duration: "5 min"
+    },
+    {
+      title: "Body Scan",
+      description: "Slowly focus on each part of your body from head to toe",
+      duration: "10 min"
+    },
+    {
+      title: "Loving Kindness",
+      description: "Send good wishes to yourself, loved ones, and even difficult people",
+      duration: "8 min"
+    }
+  ];
+
+  const doodlePrompts = [
+    "Draw how your emotions feel today",
+    "Sketch your safe place",
+    "Create patterns that make you calm",
+    "Draw something that makes you smile",
+    "Design your ideal peaceful day"
+  ];
+
+  const handleAddGratitude = () => {
+    if (newGratitude.trim() && gratitudeItems.length < 5) {
+      setGratitudeItems([...gratitudeItems, newGratitude.trim()]);
+      setNewGratitude("");
+    }
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      handleAddGratitude();
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-gradient-calm p-4">
+      <div className="container mx-auto max-w-4xl">
+        <div className="text-center mb-12 pt-8">
+          <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">
+            🎯 Activity Zone
+          </h1>
+          <p className="text-lg text-muted-foreground mb-6">
+            Mindfulness in action - small steps to recenter yourself
+          </p>
+          <p className="text-muted-foreground max-w-2xl mx-auto">
+            When things feel overwhelming, sometimes all you need is a small step to find your center. 
+            These activities are designed to bring calm in just a few minutes.
+          </p>
+        </div>
+
+        <Tabs defaultValue="journal" className="space-y-8">
+          <TabsList className="grid w-full grid-cols-4 bg-card border border-wellness-primary/20">
+            <TabsTrigger value="journal" className="data-[state=active]:bg-wellness-primary data-[state=active]:text-primary-foreground">
+              ✍️ Journal
+            </TabsTrigger>
+            <TabsTrigger value="mindfulness" className="data-[state=active]:bg-wellness-primary data-[state=active]:text-primary-foreground">
+              🌬️ Mindfulness
+            </TabsTrigger>
+            <TabsTrigger value="gratitude" className="data-[state=active]:bg-wellness-primary data-[state=active]:text-primary-foreground">
+              🙏 Gratitude
+            </TabsTrigger>
+            <TabsTrigger value="doodle" className="data-[state=active]:bg-wellness-primary data-[state=active]:text-primary-foreground">
+              🎨 Doodle
+            </TabsTrigger>
+          </TabsList>
+
+          <TabsContent value="journal" className="space-y-6">
+            <Card className="shadow-wellness border-wellness-primary/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <span>✍️</span>
+                  Journaling Space
+                </CardTitle>
+                <p className="text-muted-foreground">
+                  Put your feelings into words. No judgment, just honest reflection.
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div>
+                  <h3 className="font-semibold mb-3 text-foreground">Daily Prompts to Get Started:</h3>
+                  <div className="grid gap-2">
+                    {journalPrompts.map((prompt, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setJournalEntry(prompt + "\n\n")}
+                        className="text-left p-3 rounded-lg bg-wellness-calm/30 hover:bg-wellness-calm/50 transition-colors text-sm text-muted-foreground hover:text-foreground"
+                      >
+                        {prompt}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <Textarea
+                    value={journalEntry}
+                    onChange={(e) => setJournalEntry(e.target.value)}
+                    placeholder="Start writing your thoughts here... There's no right or wrong way to journal."
+                    className="min-h-[200px] border-wellness-primary/30 focus:border-wellness-primary"
+                  />
+                </div>
+
+                <div className="flex gap-3">
+                  <Button variant="wellness" onClick={() => setJournalEntry("")}>
+                    Clear & Start Fresh
+                  </Button>
+                  <Button variant="calm">
+                    Save Entry
+                  </Button>
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="mindfulness" className="space-y-6">
+            <div className="grid md:grid-cols-2 gap-6">
+              {mindfulnessExercises.map((exercise, index) => (
+                <Card 
+                  key={exercise.title}
+                  className="shadow-wellness border-wellness-primary/20 hover:-translate-y-1 transition-all duration-300 group cursor-pointer"
+                >
+                  <CardContent className="p-6">
+                    <div className="flex items-start justify-between mb-4">
+                      <h3 className="font-semibold text-foreground group-hover:text-wellness-primary transition-colors">
+                        {exercise.title}
+                      </h3>
+                      <span className="text-sm text-muted-foreground bg-wellness-calm/50 px-2 py-1 rounded">
+                        {exercise.duration}
+                      </span>
+                    </div>
+                    <p className="text-muted-foreground mb-6 leading-relaxed">
+                      {exercise.description}
+                    </p>
+                    <Button variant="wellness" className="w-full">
+                      Start Exercise
+                    </Button>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+
+            <Card className="bg-gradient-warm border-none">
+              <CardContent className="p-8 text-center">
+                <h3 className="text-xl font-semibold mb-4 text-accent-foreground">
+                  🧘‍♀️ Mindfulness Reminder
+                </h3>
+                <p className="text-accent-foreground/90 leading-relaxed">
+                  "Mindfulness isn't about emptying your mind or achieving perfect calm. 
+                  It's about being present with whatever you're experiencing, with kindness and without judgment."
+                </p>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="gratitude" className="space-y-6">
+            <Card className="shadow-wellness border-wellness-primary/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <span>🙏</span>
+                  Daily Gratitude Practice
+                </CardTitle>
+                <p className="text-muted-foreground">
+                  Even on difficult days, there are small things worth appreciating.
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div>
+                  <label className="block text-sm font-medium mb-2 text-foreground">
+                    What are you grateful for today? (Add up to 5 items)
+                  </label>
+                  <div className="flex gap-2">
+                    <Textarea
+                      value={newGratitude}
+                      onChange={(e) => setNewGratitude(e.target.value)}
+                      onKeyPress={handleKeyPress}
+                      placeholder="I'm grateful for..."
+                      className="min-h-[60px] border-wellness-primary/30 focus:border-wellness-primary"
+                      disabled={gratitudeItems.length >= 5}
+                    />
+                    <Button 
+                      onClick={handleAddGratitude}
+                      disabled={!newGratitude.trim() || gratitudeItems.length >= 5}
+                      variant="wellness"
+                      className="self-end"
+                    >
+                      Add
+                    </Button>
+                  </div>
+                </div>
+
+                {gratitudeItems.length > 0 && (
+                  <div>
+                    <h3 className="font-semibold mb-3 text-foreground">Today I'm grateful for:</h3>
+                    <div className="space-y-2">
+                      {gratitudeItems.map((item, index) => (
+                        <div 
+                          key={index}
+                          className="flex items-center gap-3 p-3 bg-wellness-calm/30 rounded-lg"
+                        >
+                          <span className="text-wellness-primary">💚</span>
+                          <span className="flex-1 text-foreground">{item}</span>
+                          <Button 
+                            variant="ghost" 
+                            size="sm"
+                            onClick={() => setGratitudeItems(gratitudeItems.filter((_, i) => i !== index))}
+                          >
+                            ✕
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                <Button variant="calm" className="w-full">
+                  Save Gratitude Entry
+                </Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          <TabsContent value="doodle" className="space-y-6">
+            <Card className="shadow-wellness border-wellness-primary/20">
+              <CardHeader>
+                <CardTitle className="flex items-center gap-2">
+                  <span>🎨</span>
+                  Creative Expression
+                </CardTitle>
+                <p className="text-muted-foreground">
+                  Let your mind wander creatively. There's no right or wrong way to doodle.
+                </p>
+              </CardHeader>
+              <CardContent className="space-y-6">
+                <div>
+                  <h3 className="font-semibold mb-3 text-foreground">Doodle Prompts:</h3>
+                  <div className="grid gap-2">
+                    {doodlePrompts.map((prompt, index) => (
+                      <div 
+                        key={index}
+                        className="p-3 rounded-lg bg-wellness-calm/30 hover:bg-wellness-calm/50 transition-colors text-muted-foreground hover:text-foreground cursor-pointer"
+                      >
+                        {prompt}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="bg-card p-6 rounded-lg border-2 border-dashed border-wellness-primary/30 min-h-[300px] flex items-center justify-center">
+                  <div className="text-center text-muted-foreground">
+                    <span className="text-4xl block mb-4">🎨</span>
+                    <p>Digital drawing canvas coming soon!</p>
+                    <p className="text-sm mt-2">For now, grab some paper and let your creativity flow</p>
+                  </div>
+                </div>
+
+                <Button variant="wellness" className="w-full">
+                  Open Drawing Tools
+                </Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </div>
+  );
+};
+
+export default ActivityZone;
