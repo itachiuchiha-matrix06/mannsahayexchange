@@ -9,6 +9,40 @@ const ActivityZone = () => {
   const [gratitudeItems, setGratitudeItems] = useState<string[]>([]);
   const [newGratitude, setNewGratitude] = useState("");
 
+  const activities = [
+    {
+      emoji: "🎮",
+      title: "Quick Games",
+      description: "Fun distractions to lighten your mood",
+      items: ["Breathing Bubbles", "Color Matching", "Word Puzzles", "Memory Games"]
+    },
+    {
+      emoji: "🧘",
+      title: "Yoga Snippets", 
+      description: "Gentle stretches and breathing exercises",
+      items: ["5-Minute Morning Flow", "Desk Stretches", "Evening Wind-down", "Breathing Exercises"]
+    },
+    {
+      emoji: "🎤", 
+      title: "Comedy Corner",
+      description: "Stand-up clips and funny stories",
+      items: ["Daily Dose of Laughter", "Feel-Good Stories", "Wholesome Memes", "Uplifting Videos"]
+    },
+    {
+      emoji: "🎬",
+      title: "Movies & Stories",
+      description: "Escape for a while with good content", 
+      items: ["Short Films", "Motivational Stories", "Nature Documentaries", "Feel-Good Clips"]
+    }
+  ];
+
+  const quickActivities = [
+    { emoji: "🫧", title: "Breathing Bubbles", description: "Watch and breathe with floating bubbles" },
+    { emoji: "🌈", title: "Color Therapy", description: "Relax with soothing color gradients" },
+    { emoji: "🎵", title: "Calming Sounds", description: "Nature sounds and peaceful music" },
+    { emoji: "🎯", title: "Focus Game", description: "Simple concentration exercise" },
+  ];
+
   const journalPrompts = [
     "How am I feeling right now, and what might be behind these feelings?",
     "What's one thing that went well today, no matter how small?",

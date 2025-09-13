@@ -6,7 +6,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Navigation from "./components/Navigation";
 import Home from "./pages/Home";
 import Chatbot from "./pages/Chatbot";
-import ChillZone from "./pages/ChillZone";
+import MannMitra from "./pages/MannMitra";
 import ActivityZone from "./pages/ActivityZone";
 import DailyQuotes from "./pages/DailyQuotes";
 import NotFound from "./pages/NotFound";
@@ -23,9 +23,9 @@ const App = () => (
           <Navigation />
           <Routes>
             <Route path="/" element={<Home />} />
-            <Route path="/chat" element={<Chatbot />} />
-            <Route path="/chill" element={<ChillZone />} />
-            <Route path="/activities" element={<ActivityZone />} />
+          <Route path="/chat" element={<Chatbot />} />
+          <Route path="/mannmitra" element={<MannMitra />} />
+          <Route path="/activities" element={<ActivityZone />} />
             <Route path="/quotes" element={<DailyQuotes />} />
             <Route path="*" element={<NotFound />} />
           </Routes>

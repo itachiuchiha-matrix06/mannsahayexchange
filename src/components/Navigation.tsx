@@ -6,8 +6,8 @@ const Navigation = () => {
 
   const navItems = [
     { path: "/", label: "Home", emoji: "🌿" },
-    { path: "/chat", label: "Chatbot", emoji: "💬" },
-    { path: "/chill", label: "Chill Zone", emoji: "😎" },
+    { path: "/chat", label: "MannSahay", emoji: "💬" },
+    { path: "/mannmitra", label: "MannMitra", emoji: "👥" },
     { path: "/activities", label: "Activity Zone", emoji: "🎯" },
     { path: "/quotes", label: "Daily Quotes", emoji: "✨" },
   ];
