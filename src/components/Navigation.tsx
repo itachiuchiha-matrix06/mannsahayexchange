@@ -26,7 +26,8 @@ import {
   Ruler, 
   LogOut, 
   EyeOff,
-  ChevronDown 
+  ChevronDown,
+  ChevronRight 
 } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -137,11 +138,12 @@ const Navigation = () => {
                 </DropdownMenuItem>
                 
                 <DropdownMenuSub>
-                  <DropdownMenuSubTrigger>
+                  <DropdownMenuSubTrigger className="flex items-center gap-2">
                     <UserCircle className="w-4 h-4" />
                     <span>User Details</span>
+                    <ChevronRight className="ml-auto w-3 h-3 opacity-70" />
                   </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent className="w-56 bg-card/95 backdrop-blur-sm">
+                  <DropdownMenuSubContent className="w-56 bg-card/95 backdrop-blur-sm z-50" sideOffset={8} alignOffset={-4}>
                     <DropdownMenuLabel className="text-xs text-muted-foreground">Personal Details</DropdownMenuLabel>
                     <DropdownMenuItem asChild>
                       <Link to="/profile?section=personal" className="flex items-center gap-2 cursor-pointer">
