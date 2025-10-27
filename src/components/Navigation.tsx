@@ -137,7 +137,7 @@ const Navigation = () => {
                 </DropdownMenuItem>
                 
                 <DropdownMenuSub>
-                  <DropdownMenuSubTrigger className="flex items-center gap-2">
+                  <DropdownMenuSubTrigger>
                     <UserCircle className="w-4 h-4" />
                     <span>User Details</span>
                   </DropdownMenuSubTrigger>
