@@ -9,6 +9,11 @@ import Chatbot from "./pages/Chatbot";
 import MannMitra from "./pages/MannMitra";
 import ActivityZone from "./pages/ActivityZone";
 import DailyQuotes from "./pages/DailyQuotes";
+import History from "./pages/History";
+import Journaling from "./pages/Journaling";
+import UserProfile from "./pages/UserProfile";
+import SessionTherapy from "./pages/SessionTherapy";
+import ChatWithAnyone from "./pages/ChatWithAnyone";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,10 +28,15 @@ const App = () => (
           <Navigation />
           <Routes>
             <Route path="/" element={<Home />} />
-          <Route path="/chat" element={<Chatbot />} />
-          <Route path="/mannmitra" element={<MannMitra />} />
-          <Route path="/activities" element={<ActivityZone />} />
+            <Route path="/chat" element={<Chatbot />} />
+            <Route path="/mannmitra" element={<MannMitra />} />
+            <Route path="/activities" element={<ActivityZone />} />
             <Route path="/quotes" element={<DailyQuotes />} />
+            <Route path="/history" element={<History />} />
+            <Route path="/journaling" element={<Journaling />} />
+            <Route path="/profile" element={<UserProfile />} />
+            <Route path="/session-therapy" element={<SessionTherapy />} />
+            <Route path="/chat-anyone" element={<ChatWithAnyone />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
         </div>

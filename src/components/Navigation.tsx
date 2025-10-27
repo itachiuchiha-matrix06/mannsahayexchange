@@ -1,8 +1,39 @@
 import { Link, useLocation } from "react-router-dom";
 import { cn } from "@/lib/utils";
+import { 
+  DropdownMenu, 
+  DropdownMenuContent, 
+  DropdownMenuItem, 
+  DropdownMenuLabel, 
+  DropdownMenuSeparator, 
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger 
+} from "@/components/ui/dropdown-menu";
+import { 
+  User, 
+  History, 
+  BookOpen, 
+  UserCircle, 
+  Phone, 
+  Mail, 
+  Calendar, 
+  Users, 
+  Heart, 
+  Activity, 
+  Weight, 
+  Ruler, 
+  LogOut, 
+  EyeOff,
+  ChevronDown 
+} from "lucide-react";
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
   const location = useLocation();
+  const [connectOpen, setConnectOpen] = useState(false);
 
   const navItems = [
     { path: "/", label: "Home", emoji: "🌿" },
@@ -37,6 +68,112 @@ const Navigation = () => {
                 <span>{item.label}</span>
               </Link>
             ))}
+            
+            {/* Connect Dropdown */}
+            <DropdownMenu open={connectOpen} onOpenChange={setConnectOpen}>
+              <DropdownMenuTrigger asChild>
+                <Button 
+                  variant="ghost" 
+                  className="flex items-center space-x-1 px-3 py-2 text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-wellness-calm/30"
+                  onMouseEnter={() => setConnectOpen(true)}
+                  onMouseLeave={() => setConnectOpen(false)}
+                >
+                  <Users className="w-4 h-4" />
+                  <span>Connect</span>
+                  <ChevronDown className="w-3 h-3" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent 
+                className="w-56 bg-card/95 backdrop-blur-sm"
+                onMouseEnter={() => setConnectOpen(true)}
+                onMouseLeave={() => setConnectOpen(false)}
+              >
+                <DropdownMenuItem asChild>
+                  <Link to="/session-therapy" className="flex items-center gap-2 cursor-pointer">
+                    <Heart className="w-4 h-4" />
+                    <div>
+                      <div className="font-medium">Session Therapy</div>
+                      <div className="text-xs text-muted-foreground">Professional support</div>
+                    </div>
+                  </Link>
+                </DropdownMenuItem>
+                <DropdownMenuItem asChild>
+                  <Link to="/chat-anyone" className="flex items-center gap-2 cursor-pointer">
+                    <Users className="w-4 h-4" />
+                    <div>
+                      <div className="font-medium">Chat with Anyone</div>
+                      <div className="text-xs text-muted-foreground">Anonymous peer support</div>
+                    </div>
+                  </Link>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+
+          {/* User Account Dropdown */}
+          <div className="hidden md:flex items-center">
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-full">
+                  <User className="w-5 h-5" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-64 bg-card/95 backdrop-blur-sm">
+                <DropdownMenuLabel>My Account</DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                
+                <DropdownMenuItem asChild>
+                  <Link to="/history" className="flex items-center gap-2 cursor-pointer">
+                    <History className="w-4 h-4" />
+                    <span>History</span>
+                  </Link>
+                </DropdownMenuItem>
+                
+                <DropdownMenuItem asChild>
+                  <Link to="/journaling" className="flex items-center gap-2 cursor-pointer">
+                    <BookOpen className="w-4 h-4" />
+                    <span>Journaling</span>
+                  </Link>
+                </DropdownMenuItem>
+                
+                <DropdownMenuSub>
+                  <DropdownMenuSubTrigger className="flex items-center gap-2">
+                    <UserCircle className="w-4 h-4" />
+                    <span>User Details</span>
+                  </DropdownMenuSubTrigger>
+                  <DropdownMenuSubContent className="w-56 bg-card/95 backdrop-blur-sm">
+                    <DropdownMenuLabel className="text-xs text-muted-foreground">Personal Details</DropdownMenuLabel>
+                    <DropdownMenuItem asChild>
+                      <Link to="/profile?section=personal" className="flex items-center gap-2 cursor-pointer">
+                        <UserCircle className="w-4 h-4" />
+                        <span>Name & Contact</span>
+                      </Link>
+                    </DropdownMenuItem>
+                    
+                    <DropdownMenuSeparator />
+                    <DropdownMenuLabel className="text-xs text-muted-foreground">Health Details</DropdownMenuLabel>
+                    <DropdownMenuItem asChild>
+                      <Link to="/profile?section=health" className="flex items-center gap-2 cursor-pointer">
+                        <Activity className="w-4 h-4" />
+                        <span>Health Information</span>
+                      </Link>
+                    </DropdownMenuItem>
+                  </DropdownMenuSubContent>
+                </DropdownMenuSub>
+                
+                <DropdownMenuSeparator />
+                
+                <DropdownMenuItem className="flex items-center gap-2">
+                  <EyeOff className="w-4 h-4" />
+                  <span>Incognito Mode</span>
+                </DropdownMenuItem>
+                
+                <DropdownMenuItem className="flex items-center gap-2 text-destructive">
+                  <LogOut className="w-4 h-4" />
+                  <span>Logout</span>
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
           </div>
 
           {/* Mobile menu button */}
