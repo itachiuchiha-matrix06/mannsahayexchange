@@ -35,6 +35,7 @@ import { Button } from "@/components/ui/button";
 const Navigation = () => {
   const location = useLocation();
   const [connectOpen, setConnectOpen] = useState(false);
+  const [userDetailsOpen, setUserDetailsOpen] = useState(false);
 
   const navItems = [
     { path: "/", label: "Home", emoji: "🌿" },
@@ -137,13 +138,23 @@ const Navigation = () => {
                   </Link>
                 </DropdownMenuItem>
                 
-                <DropdownMenuSub>
-                  <DropdownMenuSubTrigger className="flex items-center gap-2">
+                <DropdownMenuSub open={userDetailsOpen} onOpenChange={setUserDetailsOpen}>
+                  <DropdownMenuSubTrigger 
+                    className="flex items-center gap-2"
+                    onMouseEnter={() => setUserDetailsOpen(true)}
+                    onMouseLeave={() => setUserDetailsOpen(false)}
+                  >
                     <UserCircle className="w-4 h-4" />
                     <span>User Details</span>
                     <ChevronRight className="ml-auto w-3 h-3 opacity-70" />
                   </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent className="w-56 bg-card/95 backdrop-blur-sm z-50" sideOffset={8} alignOffset={-4}>
+                  <DropdownMenuSubContent 
+                    className="w-56 bg-card/95 backdrop-blur-sm z-50" 
+                    sideOffset={8} 
+                    alignOffset={-4}
+                    onMouseEnter={() => setUserDetailsOpen(true)}
+                    onMouseLeave={() => setUserDetailsOpen(false)}
+                  >
                     <DropdownMenuLabel className="text-xs text-muted-foreground">Personal Details</DropdownMenuLabel>
                     <DropdownMenuItem asChild>
                       <Link to="/profile?section=personal" className="flex items-center gap-2 cursor-pointer">
