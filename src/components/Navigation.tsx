@@ -29,13 +29,27 @@ import {
   ChevronDown,
   ChevronRight 
 } from "lucide-react";
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 
 const Navigation = () => {
   const location = useLocation();
   const [connectOpen, setConnectOpen] = useState(false);
   const [userDetailsOpen, setUserDetailsOpen] = useState(false);
+  const userDetailsTimeoutRef = useRef<NodeJS.Timeout>();
+
+  const handleUserDetailsEnter = () => {
+    if (userDetailsTimeoutRef.current) {
+      clearTimeout(userDetailsTimeoutRef.current);
+    }
+    setUserDetailsOpen(true);
+  };
+
+  const handleUserDetailsLeave = () => {
+    userDetailsTimeoutRef.current = setTimeout(() => {
+      setUserDetailsOpen(false);
+    }, 100);
+  };
 
   const navItems = [
     { path: "/", label: "Home", emoji: "🌿" },
@@ -142,8 +156,8 @@ const Navigation = () => {
                   <DropdownMenuTrigger asChild>
                     <div 
                       className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 cursor-pointer"
-                      onMouseEnter={() => setUserDetailsOpen(true)}
-                      onMouseLeave={() => setUserDetailsOpen(false)}
+                      onMouseEnter={handleUserDetailsEnter}
+                      onMouseLeave={handleUserDetailsLeave}
                     >
                       <UserCircle className="w-4 h-4 mr-2" />
                       <span>User Details</span>
@@ -153,9 +167,10 @@ const Navigation = () => {
                   <DropdownMenuContent 
                     side="right"
                     align="start"
+                    sideOffset={2}
                     className="w-56 bg-card/95 backdrop-blur-sm"
-                    onMouseEnter={() => setUserDetailsOpen(true)}
-                    onMouseLeave={() => setUserDetailsOpen(false)}
+                    onMouseEnter={handleUserDetailsEnter}
+                    onMouseLeave={handleUserDetailsLeave}
                   >
                     <DropdownMenuLabel className="text-xs text-muted-foreground">Personal Details</DropdownMenuLabel>
                     <DropdownMenuItem asChild>
