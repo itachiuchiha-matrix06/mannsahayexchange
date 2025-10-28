@@ -11,6 +11,7 @@ import {
   DropdownMenuSubTrigger,
   DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
 import { 
   User, 
   History, 
@@ -27,7 +28,9 @@ import {
   LogOut, 
   EyeOff,
   ChevronDown,
-  ChevronRight 
+  ChevronRight,
+  Menu,
+  X
 } from "lucide-react";
 import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
@@ -36,6 +39,7 @@ const Navigation = () => {
   const location = useLocation();
   const [connectOpen, setConnectOpen] = useState(false);
   const [userDetailsOpen, setUserDetailsOpen] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const userDetailsTimeoutRef = useRef<NodeJS.Timeout>();
 
   const handleUserDetailsEnter = () => {
@@ -206,13 +210,117 @@ const Navigation = () => {
             </DropdownMenu>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile menu */}
           <div className="md:hidden">
-            <button className="p-2 rounded-lg text-muted-foreground hover:text-foreground hover:bg-wellness-calm/30">
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-              </svg>
-            </button>
+            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon" className="rounded-lg">
+                  <Menu className="w-5 h-5" />
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right" className="w-[280px] sm:w-[350px] bg-card">
+                <div className="flex flex-col gap-4 mt-8">
+                  {/* Main Navigation */}
+                  <div className="flex flex-col gap-2">
+                    {navItems.map((item) => (
+                      <Link
+                        key={item.path}
+                        to={item.path}
+                        onClick={() => setMobileMenuOpen(false)}
+                        className={cn(
+                          "flex items-center space-x-2 px-4 py-3 rounded-lg text-sm font-medium transition-all",
+                          location.pathname === item.path
+                            ? "bg-wellness-primary text-primary-foreground"
+                            : "text-muted-foreground hover:text-foreground hover:bg-wellness-calm/30"
+                        )}
+                      >
+                        <span className="text-lg">{item.emoji}</span>
+                        <span>{item.label}</span>
+                      </Link>
+                    ))}
+                  </div>
+
+                  {/* Connect Section */}
+                  <div className="border-t border-border pt-4">
+                    <p className="text-xs font-semibold text-muted-foreground px-4 mb-2">Connect</p>
+                    <Link
+                      to="/session-therapy"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm hover:bg-wellness-calm/30"
+                    >
+                      <Heart className="w-4 h-4" />
+                      <div>
+                        <div className="font-medium">Session Therapy</div>
+                        <div className="text-xs text-muted-foreground">Professional support</div>
+                      </div>
+                    </Link>
+                    <Link
+                      to="/chat-anyone"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm hover:bg-wellness-calm/30"
+                    >
+                      <Users className="w-4 h-4" />
+                      <div>
+                        <div className="font-medium">Chat with Anyone</div>
+                        <div className="text-xs text-muted-foreground">Anonymous peer support</div>
+                      </div>
+                    </Link>
+                  </div>
+
+                  {/* Account Section */}
+                  <div className="border-t border-border pt-4">
+                    <p className="text-xs font-semibold text-muted-foreground px-4 mb-2">My Account</p>
+                    <Link
+                      to="/history"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm hover:bg-wellness-calm/30"
+                    >
+                      <History className="w-4 h-4" />
+                      <span>History</span>
+                    </Link>
+                    <Link
+                      to="/journaling"
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm hover:bg-wellness-calm/30"
+                    >
+                      <BookOpen className="w-4 h-4" />
+                      <span>Journaling</span>
+                    </Link>
+                    
+                    {/* User Details Submenu */}
+                    <div className="px-4 py-2">
+                      <p className="text-xs font-medium text-muted-foreground mb-2">User Details</p>
+                      <Link
+                        to="/profile?section=personal"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-wellness-calm/30"
+                      >
+                        <UserCircle className="w-4 h-4" />
+                        <span>Name & Contact</span>
+                      </Link>
+                      <Link
+                        to="/profile?section=health"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="flex items-center gap-3 px-3 py-2 rounded-lg text-sm hover:bg-wellness-calm/30"
+                      >
+                        <Activity className="w-4 h-4" />
+                        <span>Health Information</span>
+                      </Link>
+                    </div>
+
+                    <button className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm hover:bg-wellness-calm/30 w-full">
+                      <EyeOff className="w-4 h-4" />
+                      <span>Incognito Mode</span>
+                    </button>
+                    
+                    <button className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm text-destructive hover:bg-destructive/10 w-full">
+                      <LogOut className="w-4 h-4" />
+                      <span>Logout</span>
+                    </button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
           </div>
         </div>
       </div>
