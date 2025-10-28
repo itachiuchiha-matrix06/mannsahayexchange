@@ -141,8 +141,8 @@ const Navigation = () => {
                 <DropdownMenuSub open={userDetailsOpen} onOpenChange={setUserDetailsOpen}>
                   <DropdownMenuSubTrigger 
                     className="flex items-center gap-2"
-                    onMouseEnter={() => setUserDetailsOpen(true)}
-                    onMouseLeave={() => setUserDetailsOpen(false)}
+                    onPointerEnter={() => setUserDetailsOpen(true)}
+                    onPointerLeave={() => setUserDetailsOpen(false)}
                   >
                     <UserCircle className="w-4 h-4" />
                     <span>User Details</span>
@@ -152,8 +152,8 @@ const Navigation = () => {
                     className="w-56 bg-card/95 backdrop-blur-sm z-50" 
                     sideOffset={8} 
                     alignOffset={-4}
-                    onMouseEnter={() => setUserDetailsOpen(true)}
-                    onMouseLeave={() => setUserDetailsOpen(false)}
+                    onPointerEnter={() => setUserDetailsOpen(true)}
+                    onPointerLeave={() => setUserDetailsOpen(false)}
                   >
                     <DropdownMenuLabel className="text-xs text-muted-foreground">Personal Details</DropdownMenuLabel>
                     <DropdownMenuItem asChild>
