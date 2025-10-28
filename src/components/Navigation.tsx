@@ -138,22 +138,24 @@ const Navigation = () => {
                   </Link>
                 </DropdownMenuItem>
                 
-                <DropdownMenuSub open={userDetailsOpen} onOpenChange={setUserDetailsOpen}>
-                  <DropdownMenuSubTrigger 
-                    className="flex items-center gap-2"
-                    onPointerEnter={() => setUserDetailsOpen(true)}
-                    onPointerLeave={() => setUserDetailsOpen(false)}
-                  >
-                    <UserCircle className="w-4 h-4" />
-                    <span>User Details</span>
-                    <ChevronRight className="ml-auto w-3 h-3 opacity-70" />
-                  </DropdownMenuSubTrigger>
-                  <DropdownMenuSubContent 
-                    className="w-56 bg-card/95 backdrop-blur-sm z-50" 
-                    sideOffset={8} 
-                    alignOffset={-4}
-                    onPointerEnter={() => setUserDetailsOpen(true)}
-                    onPointerLeave={() => setUserDetailsOpen(false)}
+                <DropdownMenu open={userDetailsOpen} onOpenChange={setUserDetailsOpen}>
+                  <DropdownMenuTrigger asChild>
+                    <div 
+                      className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 cursor-pointer"
+                      onMouseEnter={() => setUserDetailsOpen(true)}
+                      onMouseLeave={() => setUserDetailsOpen(false)}
+                    >
+                      <UserCircle className="w-4 h-4 mr-2" />
+                      <span>User Details</span>
+                      <ChevronRight className="ml-auto w-3 h-3 opacity-70" />
+                    </div>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent 
+                    side="right"
+                    align="start"
+                    className="w-56 bg-card/95 backdrop-blur-sm"
+                    onMouseEnter={() => setUserDetailsOpen(true)}
+                    onMouseLeave={() => setUserDetailsOpen(false)}
                   >
                     <DropdownMenuLabel className="text-xs text-muted-foreground">Personal Details</DropdownMenuLabel>
                     <DropdownMenuItem asChild>
@@ -171,8 +173,8 @@ const Navigation = () => {
                         <span>Health Information</span>
                       </Link>
                     </DropdownMenuItem>
-                  </DropdownMenuSubContent>
-                </DropdownMenuSub>
+                  </DropdownMenuContent>
+                </DropdownMenu>
                 
                 <DropdownMenuSeparator />
                 
