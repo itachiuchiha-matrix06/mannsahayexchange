@@ -48,7 +48,7 @@ const Navigation = () => {
   const handleUserDetailsLeave = () => {
     userDetailsTimeoutRef.current = setTimeout(() => {
       setUserDetailsOpen(false);
-    }, 100);
+    }, 150);
   };
 
   const navItems = [
@@ -167,7 +167,7 @@ const Navigation = () => {
                   <DropdownMenuContent 
                     side="right"
                     align="start"
-                    sideOffset={2}
+                    sideOffset={-5}
                     className="w-56 bg-card/95 backdrop-blur-sm"
                     onMouseEnter={handleUserDetailsEnter}
                     onMouseLeave={handleUserDetailsLeave}
