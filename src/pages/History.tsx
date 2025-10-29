@@ -9,11 +9,11 @@ const History = () => {
     { date: "2 days ago", topic: "Work-life balance", duration: "18 min" },
   ];
 
-  const activityHistory = [
+  /*const activityHistory = [
     { date: "Today", activity: "5-4-3-2-1 Grounding", type: "Mindfulness", completed: true },
     { date: "Today", activity: "Gratitude Journal", type: "Journaling", completed: true },
     { date: "Yesterday", activity: "Box Breathing", type: "Mindfulness", completed: true },
-  ];
+  ];*/
 
   const journalEntries = [
     { date: "Today, 9:00 AM", title: "Morning Reflections", preview: "Feeling anxious about the upcoming presentation..." },
@@ -43,14 +43,14 @@ const History = () => {
               className="data-[state=active]:bg-wellness-primary data-[state=active]:text-primary-foreground"
             >
               <MessageSquare className="w-4 h-4 mr-2" />
-              Chats
+              Mann Sahay
             </TabsTrigger>
             <TabsTrigger 
-              value="activities" 
+              value="chats2" 
               className="data-[state=active]:bg-wellness-primary data-[state=active]:text-primary-foreground"
             >
               <Activity className="w-4 h-4 mr-2" />
-              Activities
+              Mann Mitra
             </TabsTrigger>
             <TabsTrigger 
               value="journals" 
@@ -84,7 +84,32 @@ const History = () => {
             ))}
           </TabsContent>
 
-          <TabsContent value="activities" className="space-y-4">
+          <TabsContent value="chats2" className="space-y-4">
+            {chatHistory.map((chat, index) => (
+              <Card 
+                key={index} 
+                className="hover:shadow-wellness transition-all duration-300 cursor-pointer border-wellness-primary/20"
+              >
+                <CardContent className="p-6">
+                  <div className="flex items-start justify-between">
+                    <div className="flex-1">
+                      <h3 className="font-semibold text-foreground mb-2">{chat.topic}</h3>
+                      <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                        <span>{chat.date}</span>
+                        <span>•</span>
+                        <span>{chat.duration}</span>
+                      </div>
+                    </div>
+                    <MessageSquare className="w-5 h-5 text-wellness-primary" />
+                  </div>
+                </CardContent>
+              </Card>
+            ))}
+          </TabsContent>
+
+
+
+          {/*<TabsContent value="activities" className="space-y-4">
             {activityHistory.map((item, index) => (
               <Card 
                 key={index} 
@@ -109,7 +134,7 @@ const History = () => {
                 </CardContent>
               </Card>
             ))}
-          </TabsContent>
+          </TabsContent>*/}
 
           <TabsContent value="journals" className="space-y-4">
             {journalEntries.map((entry, index) => (

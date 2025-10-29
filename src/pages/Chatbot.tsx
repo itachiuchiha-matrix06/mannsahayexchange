@@ -187,6 +187,24 @@ const Chatbot = () => {
                 >
                   Send
                 </Button>
+                <Button
+                  onClick={handleSend}
+                  disabled={!input.trim() || isTyping}
+                  variant="wellness"
+                  size="lg"
+                  className="self-end"
+                >
+                  📖
+                </Button>
+                <Button
+                  onClick={handleSend}
+                  
+                  variant="wellness"
+                  size="lg"
+                  className="self-end"
+                >
+                  🎙️
+                </Button>
               </div>
             </div>
           </CardContent>

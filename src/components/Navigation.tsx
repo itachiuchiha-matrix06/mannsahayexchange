@@ -42,26 +42,28 @@ const Navigation = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const userDetailsTimeoutRef = useRef<NodeJS.Timeout>();
 
+  let userDetailsTimeout: NodeJS.Timeout;
+
   const handleUserDetailsEnter = () => {
-    if (userDetailsTimeoutRef.current) {
-      clearTimeout(userDetailsTimeoutRef.current);
-    }
-    setUserDetailsOpen(true);
+    clearTimeout(userDetailsTimeout);
+    userDetailsTimeout = setTimeout(() => setUserDetailsOpen(true), 120);
   };
 
   const handleUserDetailsLeave = () => {
-    userDetailsTimeoutRef.current = setTimeout(() => {
-      setUserDetailsOpen(false);
-    }, 150);
+    clearTimeout(userDetailsTimeout);
+    userDetailsTimeout = setTimeout(() => setUserDetailsOpen(false), 150);
   };
+
 
   const navItems = [
     { path: "/", label: "Home", emoji: "🌿" },
     { path: "/chat", label: "MannSahay", emoji: "💬" },
     { path: "/mannmitra", label: "MannMitra", emoji: "👥" },
     { path: "/activities", label: "Activity Zone", emoji: "🎯" },
-    { path: "/quotes", label: "Daily Quotes", emoji: "✨" },
+    //{ path: "/quotes", label: "Daily Quotes", emoji: "✨" },
   ];
+
+  
 
   return (
     <nav className="bg-card/80 backdrop-blur-sm border-b border-border sticky top-0 z-50">
@@ -149,17 +151,17 @@ const Navigation = () => {
                   </Link>
                 </DropdownMenuItem>
                 
-                <DropdownMenuItem asChild>
+                {/*<DropdownMenuItem asChild>
                   <Link to="/journaling" className="flex items-center gap-2 cursor-pointer">
                     <BookOpen className="w-4 h-4" />
                     <span>Journaling</span>
                   </Link>
-                </DropdownMenuItem>
+                </DropdownMenuItem>*/}
                 
                 <DropdownMenu open={userDetailsOpen} onOpenChange={setUserDetailsOpen}>
                   <DropdownMenuTrigger asChild>
                     <div 
-                      className="relative flex cursor-default select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 cursor-pointer"
+                      className="relative flex select-none items-center rounded-sm px-2 py-1.5 text-sm outline-none transition-colors hover:bg-accent hover:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 cursor-pointer"
                       onMouseEnter={handleUserDetailsEnter}
                       onMouseLeave={handleUserDetailsLeave}
                     >
@@ -218,7 +220,7 @@ const Navigation = () => {
                   <Menu className="w-5 h-5" />
                 </Button>
               </SheetTrigger>
-              <SheetContent side="right" className="w-[280px] sm:w-[350px] bg-card">
+              <SheetContent side="right" className="w-[280px] sm:w-[350px] bg-card overflow-y-auto max-h-screen">
                 <div className="flex flex-col gap-4 mt-8">
                   {/* Main Navigation */}
                   <div className="flex flex-col gap-2">
@@ -278,14 +280,14 @@ const Navigation = () => {
                       <History className="w-4 h-4" />
                       <span>History</span>
                     </Link>
-                    <Link
+                    {/*<Link
                       to="/journaling"
                       onClick={() => setMobileMenuOpen(false)}
                       className="flex items-center gap-3 px-4 py-3 rounded-lg text-sm hover:bg-wellness-calm/30"
                     >
                       <BookOpen className="w-4 h-4" />
                       <span>Journaling</span>
-                    </Link>
+                    </Link>*/}
                     
                     {/* User Details Submenu */}
                     <div className="px-4 py-2">

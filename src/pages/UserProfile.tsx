@@ -140,8 +140,12 @@ const UserProfile = () => {
                     <Input
                       id="age"
                       type="number"
+                      min = {1}
                       value={age}
-                      onChange={(e) => setAge(e.target.value)}
+                      onChange={(e) =>  {
+                         const newAge = Number(e.target.value);
+                         if (newAge >= 1 || e.target.value === "") setAge(e.target.value);
+                         }}
                       placeholder="Enter your age"
                       className="border-wellness-primary/30 focus:border-wellness-primary"
                     />
@@ -238,7 +242,11 @@ const UserProfile = () => {
                       id="weight"
                       type="number"
                       value={weight}
-                      onChange={(e) => setWeight(e.target.value)}
+                      min={1}
+                      onChange={(e) => {
+                         const newWeight = Number(e.target.value);
+                         if (newWeight >= 1 || e.target.value === "") setWeight(e.target.value);
+                         }}
                       placeholder="Enter your weight"
                       className="border-wellness-primary/30 focus:border-wellness-primary"
                     />
@@ -253,7 +261,11 @@ const UserProfile = () => {
                       id="height"
                       type="number"
                       value={height}
-                      onChange={(e) => setHeight(e.target.value)}
+                      min = {1}
+                      onChange={(e) =>  {
+                         const newHeight = Number(e.target.value);
+                         if (newHeight >= 1 || e.target.value === "") setHeight(e.target.value);
+                         }}
                       placeholder="Enter your height"
                       className="border-wellness-primary/30 focus:border-wellness-primary"
                     />

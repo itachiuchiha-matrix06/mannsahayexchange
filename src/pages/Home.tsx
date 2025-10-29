@@ -1,4 +1,5 @@
 import { Button } from "@/components/ui/button";
+import { useState, useEffect } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import heroImage from "@/assets/hero-wellness.jpg";
@@ -7,15 +8,15 @@ const Home = () => {
   const features = [
     {
       emoji: "💬",
-      title: "Chatbot",
-      description: "Your empathetic, culturally aware AI companion for meaningful conversations",
+      title: "Mann Sahay",
+      description: "Your empathetic, culturally aware AI companion",
       path: "/chat"
     },
     {
-      emoji: "😎", 
-      title: "Chill Zone",
-      description: "Games, yoga, comedy, and movies to lift your mood and find joy",
-      path: "/chill"
+      emoji: "🫂", 
+      title: "Mann Mitra",
+      description: "Connect with your digital buddy who talks like a real friend",
+      path: "/mannmitra"
     },
     {
       emoji: "🎯",
@@ -25,11 +26,84 @@ const Home = () => {
     },
     {
       emoji: "✨",
-      title: "Daily Quotes",
+      title: "Connect",
       description: "Gentle nudges and sparks of motivation for better days",
       path: "/quotes"
     }
   ];
+
+  const [currentQuote, setCurrentQuote] = useState(0);
+
+  const quotes = [
+    {
+      text: "You are braver than you believe, stronger than you seem, and smarter than you think.",
+      author: "A.A. Milne",
+      category: "Strength"
+    },
+    {
+      text: "The only way out is through.",
+      author: "Robert Frost", 
+      category: "Resilience"
+    },
+    {
+      text: "You don't have to be positive all the time. It's perfectly okay to feel sad, angry, annoyed, frustrated, scared, or anxious. Having feelings doesn't make you a negative person. It makes you human.",
+      author: "Lori Deschene",
+      category: "Self-Compassion"
+    },
+    {
+      text: "Healing isn't about erasing your past or your pain. It's about learning to live with both in a way that doesn't limit your present.",
+      author: "Unknown",
+      category: "Healing"
+    },
+    {
+      text: "Your mental health is more important than your career, money, other's opinions, that event, your partner's mood, or anything else. Take care of yourself.",
+      author: "Unknown",
+      category: "Self-Care"
+    },
+    {
+      text: "Progress, not perfection. Small steps every day lead to big changes over time.",
+      author: "Unknown",
+      category: "Growth"
+    },
+    {
+      text: "It's okay to not be okay. What's not okay is staying that way and doing nothing about it.",
+      author: "Unknown",
+      category: "Action"
+    },
+    {
+      text: "You've survived 100% of your worst days. You're doing great.",
+      author: "Unknown",
+      category: "Encouragement"
+    }
+  ];
+
+  const categories = ["All", "Strength", "Resilience", "Self-Compassion", "Healing", "Self-Care", "Growth", "Action", "Encouragement"];
+  const [selectedCategory, setSelectedCategory] = useState("All");
+
+  const filteredQuotes = selectedCategory === "All" 
+    ? quotes 
+    : quotes.filter(quote => quote.category === selectedCategory);
+
+  useEffect(() => {
+    setCurrentQuote(0);
+  }, [selectedCategory]);
+
+  const nextQuote = () => {
+    setCurrentQuote((prev) => (prev + 1) % filteredQuotes.length);
+  };
+
+  const prevQuote = () => {
+    setCurrentQuote((prev) => (prev - 1 + filteredQuotes.length) % filteredQuotes.length);
+  };
+
+  const todaysDate = new Date().toLocaleDateString('en-US', { 
+    weekday: 'long', 
+    year: 'numeric', 
+    month: 'long', 
+    day: 'numeric' 
+  });
+
+  
 
   return (
     <div className="min-h-screen bg-gradient-calm">
@@ -54,11 +128,11 @@ const Home = () => {
               </p>
               
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button asChild variant="wellness" size="lg" className="animate-float">
+                <Button asChild variant="wellness" size="lg" className="">
                   <Link to="/chat">Start Chatting 💬</Link>
                 </Button>
-                <Button asChild variant="calm" size="lg">
-                  <Link to="/chill">Explore Chill Zone 😎</Link>
+                <Button asChild variant="wellness" size="lg" className="">
+                  <Link to="/activities">Explore Activity Zone 🎯</Link>
                 </Button>
               </div>
             </div>
@@ -104,6 +178,38 @@ const Home = () => {
           </div>
         </div>
       </section>
+
+      {/* Main Quote Display */}
+        <section>
+        <div className="bg-gradient-calm p-4">
+        <div className="container mx-auto max-w-4xl mt-5">
+        <Card className="shadow-wellness border-wellness-primary/20 mb-8">
+          <CardContent className="p-8 md:p-12">
+            <div className="text-center space-y-6">
+              <div className="relative">
+                <span className="text-6xl text-wellness-primary/20 absolute -top-4 -left-4">"</span>
+                <blockquote className="text-xl md:text-2xl leading-relaxed text-foreground font-medium relative z-10">
+                  {filteredQuotes[currentQuote]?.text}
+                </blockquote>
+                <span className="text-6xl text-wellness-primary/20 absolute -bottom-8 -right-4">"</span>
+              </div>
+              
+              <div className="space-y-2">
+                <p className="text-lg text-wellness-primary font-semibold">
+                  — {filteredQuotes[currentQuote]?.author}
+                </p>
+                <span className="inline-block px-3 py-1 bg-wellness-calm/50 text-wellness-primary text-sm rounded-full">
+                  {filteredQuotes[currentQuote]?.category}
+                </span>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+        </div>
+        </div>
+        </section>
+
+      
 
       {/* About Section */}
       <section className="py-20 bg-gradient-warm">
